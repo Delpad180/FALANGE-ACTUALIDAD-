@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>Falange Actualidad</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#1b1b1b;--muted:#a5a5a5;--red:#a51e24;--line:#303030}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f4f4;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:28px 20px 20px;background:linear-gradient(140deg,#181818,#0e0e0e);border-bottom:3px solid var(--red)}
+.kicker{font-size:11px;letter-spacing:2px;color:#c7c7c7;font-weight:700}.brand{font-size:27px;font-weight:850;letter-spacing:1.2px;margin:7px 0 3px}.sub{color:var(--muted);font-size:13px}
+main{max-width:760px;margin:auto;padding:18px 15px 44px}.bar{display:flex;gap:8px;overflow:auto;padding:3px 0 14px}
+button{border:1px solid var(--line);background:#1b1b1b;color:#eee;border-radius:22px;padding:9px 14px;font-weight:650;white-space:nowrap}
+button.active{background:var(--red);border-color:var(--red)}.section{font-size:12px;letter-spacing:1.5px;color:#bbb;margin:12px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;margin:10px 0}
+.meta{font-size:11px;color:#b9b9b9;text-transform:uppercase;letter-spacing:.7px}.card h2{font-size:17px;line-height:1.35;margin:8px 0}.excerpt{color:#c6c6c6;line-height:1.5;font-size:13px}.open{display:inline-block;margin-top:12px;color:#fff;text-decoration:none;background:#8f1b20;padding:9px 13px;border-radius:7px;font-size:13px;font-weight:700}
+.notice{color:#aaa;font-size:12px;line-height:1.55;border-top:1px solid var(--line);padding-top:16px;margin-top:25px}
+.status{color:#aaa;font-size:13px;padding:12px 2px}.sources a{color:#eee}.empty{padding:22px;text-align:center;color:#aaa}
+</style>
+</head>
+<body>
+<header><div class="kicker">LECTURA DE ACTUALIDAD</div><div class="brand">FALANGE ACTUALIDAD</div><div class="sub">Noticias y publicaciones · Fuentes originales</div></header>
+<main>
+<div class="bar" id="filters">
+<button class="active" data-filter="Todas">Todas</button><button data-filter="FE de las JONS">FE de las JONS</button><button data-filter="La Falange">La Falange</button>
+</div>
+<div class="section" id="heading">PUBLICACIONES RECIENTES</div>
+<div id="status" class="status">Consultando las fuentes públicas…</div>
+<div id="feed"></div>
+<div class="notice">
+<strong>Sobre esta aplicación</strong><br>
+Proyecto independiente y no oficial. No está afiliado ni respaldado por las organizaciones mencionadas. Los titulares y extractos se atribuyen a sus respectivas fuentes; consulta el artículo original para leerlo completo y comprobar su contexto. La presencia de una publicación no implica que su contenido haya sido verificado de forma independiente.
+<div class="sources" style="margin-top:10px">Fuentes: <a href="https://falange.es/">falange.es</a> · <a href="https://lafalange.org/">lafalange.org</a></div>
+</div>
+</main>
+<script>
+const sources=[
+ {name:'FE de las JONS',url:'https://falange.es',api:'https://falange.es/wp-json/wp/v2/posts?per_page=20&_embed'},
+ {name:'La Falange',url:'https://lafalange.org',api:'https://lafalange.org/wp-json/wp/v2/posts?per_page=20&_embed'}
+];
+let all=[],filter='Todas';
+const strip=s=>{const d=document.createElement('div');d.innerHTML=s||'';return (d.textContent||'').replace(/\s+/g,' ').trim()};
+function date(s){const d=new Date(s);return isNaN(d)?'Fecha no disponible':d.toLocaleDateString('es-ES',{day:'2-digit',month:'long',year:'numeric'})}
+function render(){
+ const list=filter==='Todas'?all:all.filter(x=>x.source===filter);
+ document.getElementById('heading').textContent=filter==='Todas'?'PUBLICACIONES RECIENTES':filter.toUpperCase();
+ const root=document.getElementById('feed');root.innerHTML='';
+ if(!list.length){root.innerHTML='<div class="empty">No hay publicaciones disponibles para este filtro.</div>';return}
+ list.forEach(item=>{
+  const card=document.createElement('article');card.className='card';
+  const meta=document.createElement('div');meta.className='meta';meta.textContent=item.source+' · '+date(item.date);
+  const title=document.createElement('h2');title.textContent=item.title;
+  const excerpt=document.createElement('div');excerpt.className='excerpt';excerpt.textContent=item.excerpt;
+  const link=document.createElement('a');link.className='open';link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Leer en la fuente original';
+  card.append(meta,title,excerpt,link);root.append(card);
+ });
+}
+document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;render()}));
+async function load(){
+ const status=document.getElementById('status');let failures=0;
+ const results=await Promise.all(sources.map(async s=>{
+  try{
+   const r=await fetch(s.api,{headers:{'Accept':'application/json'}});
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   const posts=await r.json();
+   if(!Array.isArray(posts))throw new Error('Respuesta no válida');
+   return posts.map(p=>({source:s.name,date:p.date,title:strip(p.title?.rendered)||'Publicación sin título',excerpt:strip(p.excerpt?.rendered).slice(0,240),link:p.link||s.url}));
+  }catch(e){failures++;return []}
+ }));
+ all=results.flat().sort((a,b)=>new Date(b.date)-new Date(a.date));
+ status.textContent=all.length?('Se han cargado '+all.length+' publicaciones. '+(failures?'Alguna fuente no está disponible; puedes abrirla directamente desde los enlaces inferiores.':'')):'No se pudieron cargar publicaciones automáticamente. Abre las fuentes originales desde los enlaces inferiores.';
+ render();
+}
+load();
+</script>
+</body></html>
