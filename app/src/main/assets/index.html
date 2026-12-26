@@ -3,75 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#090909">
+<meta name="color-scheme" content="dark">
 <title>Falange Actualidad</title>
 <style>
-:root{color-scheme:dark;--bg:#101010;--panel:#1b1b1b;--muted:#a5a5a5;--red:#a51e24;--line:#303030}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f4f4;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:22px 20px 20px;background:linear-gradient(140deg,#181818,#0e0e0e);border-bottom:3px solid var(--red)}.brandmark{display:block;width:118px;height:108px;object-fit:contain;margin:0 auto 12px}.brandhead{text-align:center}
-.kicker{font-size:11px;letter-spacing:2px;color:#c7c7c7;font-weight:700}.brand{font-size:27px;font-weight:850;letter-spacing:1.2px;margin:7px 0 3px}.sub{color:var(--muted);font-size:13px}
-main{max-width:760px;margin:auto;padding:18px 15px 44px}.bar{display:flex;gap:8px;overflow:auto;padding:3px 0 14px}
-button{border:1px solid var(--line);background:#1b1b1b;color:#eee;border-radius:22px;padding:9px 14px;font-weight:650;white-space:nowrap}
-button.active{background:var(--red);border-color:var(--red)}.section{font-size:12px;letter-spacing:1.5px;color:#bbb;margin:12px 0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;margin:10px 0}
-.meta{font-size:11px;color:#b9b9b9;text-transform:uppercase;letter-spacing:.7px}.card h2{font-size:17px;line-height:1.35;margin:8px 0}.excerpt{color:#c6c6c6;line-height:1.5;font-size:13px}.open{display:inline-block;margin-top:12px;color:#fff;text-decoration:none;background:#8f1b20;padding:9px 13px;border-radius:7px;font-size:13px;font-weight:700}
-.notice{color:#aaa;font-size:12px;line-height:1.55;border-top:1px solid var(--line);padding-top:16px;margin-top:25px}
-.status{color:#aaa;font-size:13px;padding:12px 2px}.sources a{color:#eee}.empty{padding:22px;text-align:center;color:#aaa}
+:root{color-scheme:dark;--bg:#090909;--surface:#141414;--surface2:#1b1b1b;--line:#303030;--muted:#a8a8a8;--red:#e3131b;--red2:#a80f16;--white:#f5f5f5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(145deg,#191919,#090909 72%);border-bottom:1px solid #3a1719;padding:calc(18px + env(safe-area-inset-top)) 18px 18px;text-align:center}
+.brandmark{width:74px;height:74px;object-fit:contain;display:block;margin:0 auto 9px}.kicker{font-size:10px;letter-spacing:2.5px;color:#c5c5c5;font-weight:800}.brand{font-size:23px;line-height:1.2;font-weight:900;letter-spacing:1.4px;margin:5px 0}.sub{font-size:12px;color:var(--muted)}
+main{max-width:760px;margin:auto;padding:16px 14px calc(38px + env(safe-area-inset-bottom))}
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.search{min-width:0;flex:1;background:#171717;border:1px solid var(--line);border-radius:12px;padding:12px 13px;color:white;font:inherit;outline:none}.search:focus{border-color:var(--red)}button,select{font:inherit;color:white;background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:10px 12px}button{font-weight:700;cursor:pointer}button:active{transform:scale(.98)}.refresh{background:var(--red2);border-color:var(--red2);min-width:45px}
+.filters{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.chip{white-space:nowrap;border-radius:20px;padding:8px 13px;font-size:12px}.chip.active{background:var(--red2);border-color:var(--red2)}
+.options{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 12px}.count{font-size:12px;color:var(--muted)}select{font-size:12px;padding:8px 10px;max-width:155px}
+.status{background:#151515;border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:#c3c3c3;font-size:12px;margin:8px 0 13px}.status.error{border-color:#653033;color:#ffc6c6}.status.good{border-color:#31543a;color:#c5e8ce}
+.section{font-size:10px;letter-spacing:1.8px;font-weight:800;color:#aaa;margin:18px 2px 8px}
+.card{background:var(--surface);border:1px solid #292929;border-radius:14px;overflow:hidden;margin:10px 0;box-shadow:0 5px 18px #0005}.thumb{display:block;width:100%;max-height:210px;object-fit:cover;background:#202020}.cardbody{padding:14px}.meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:#b8b8b8;font-size:10px;letter-spacing:.55px;text-transform:uppercase}.source{color:#fff;background:#292929;border-radius:5px;padding:3px 6px;font-weight:800}.card h2{font-size:17px;line-height:1.35;margin:9px 0 7px}.excerpt{color:#c3c3c3;font-size:13px;line-height:1.55}.actions{display:flex;align-items:center;gap:8px;margin-top:13px}.open{display:inline-block;text-decoration:none;background:var(--red2);color:white;padding:9px 12px;border-radius:8px;font-size:12px;font-weight:800}.save{margin-left:auto;padding:8px 10px;font-size:12px}.save.saved{color:#ffb6b9;border-color:#873238}
+.empty{text-align:center;padding:30px 18px;color:#aaa;background:#141414;border:1px dashed #383838;border-radius:13px;font-size:13px}.notice{font-size:11px;line-height:1.6;color:#999;border-top:1px solid var(--line);padding-top:17px;margin-top:28px}.notice strong{color:#ddd}.notice a{color:#eee}.footlinks{margin-top:8px}.hidden{display:none!important}
+@media(min-width:600px){header{padding-top:24px}.brandmark{width:86px;height:86px}.brand{font-size:27px}.cardbody{padding:17px}.card h2{font-size:19px}}
 </style>
 </head>
 <body>
-<header><img class="brandmark" src="emblema.svg" alt="Emblema"><div class="brandhead"><div class="kicker">LECTURA DE ACTUALIDAD</div><div class="brand">FALANGE ACTUALIDAD</div><div class="sub">Noticias y publicaciones · Fuentes originales</div></div></header>
+<header><img class="brandmark" src="emblema.svg" alt="Emblema"><div class="kicker">LECTURA DE ACTUALIDAD</div><div class="brand">FALANGE ACTUALIDAD</div><div class="sub">Publicaciones recientes · Fuentes originales</div></header>
 <main>
-<div class="bar" id="filters">
-<button class="active" data-filter="Todas">Todas</button><button data-filter="FE de las JONS">FE de las JONS</button><button data-filter="La Falange">La Falange</button>
+<div class="toolbar"><input id="search" class="search" type="search" placeholder="Buscar noticias o palabras…" autocomplete="off" aria-label="Buscar publicaciones"><button id="refresh" class="refresh" aria-label="Actualizar noticias" title="Actualizar">↻</button></div>
+<div class="filters" id="filters">
+<button class="chip active" data-filter="Todas">Todas</button><button class="chip" data-filter="FE de las JONS">FE de las JONS</button><button class="chip" data-filter="La Falange">La Falange</button><button class="chip" data-filter="Guardadas">★ Guardadas</button>
 </div>
-<div class="section" id="heading">PUBLICACIONES RECIENTES</div>
-<div id="status" class="status">Consultando las fuentes públicas…</div>
+<div class="options"><div id="count" class="count">Preparando noticias…</div><select id="sort" aria-label="Ordenar publicaciones"><option value="new">Más recientes</option><option value="old">Más antiguas</option></select></div>
+<div id="status" class="status" role="status" aria-live="polite">Conectando con las fuentes públicas…</div>
+<div class="section" id="heading">PUBLICACIONES</div>
 <div id="feed"></div>
-<div class="notice">
-<strong>Sobre esta aplicación</strong><br>
-Proyecto independiente y no oficial. No está afiliado ni respaldado por las organizaciones mencionadas. Los titulares y extractos se atribuyen a sus respectivas fuentes; consulta el artículo original para leerlo completo y comprobar su contexto. La presencia de una publicación no implica que su contenido haya sido verificado de forma independiente.
-<div class="sources" style="margin-top:10px">Fuentes: <a href="https://falange.es/">falange.es</a> · <a href="https://lafalange.org/">lafalange.org</a></div>
+<div class="notice"><strong>Transparencia y fuentes</strong><br>Aplicación independiente y no oficial. No está afiliada ni respaldada por las organizaciones mencionadas. Los titulares, extractos e imágenes se atribuyen a sus respectivas fuentes. La inclusión de una publicación no implica que su contenido haya sido verificado de forma independiente. Consulta el artículo original para comprobar su autoría, fecha y contexto.
+<div class="footlinks">Fuentes: <a href="https://falange.es/">falange.es</a> · <a href="https://lafalange.org/">lafalange.org</a></div>
 </div>
 </main>
 <script>
+'use strict';
 const sources=[
- {name:'FE de las JONS',url:'https://falange.es',api:'https://falange.es/wp-json/wp/v2/posts?per_page=20&_embed'},
- {name:'La Falange',url:'https://lafalange.org',api:'https://lafalange.org/wp-json/wp/v2/posts?per_page=20&_embed'}
+ {name:'FE de las JONS',url:'https://falange.es',api:'https://falange.es/wp-json/wp/v2/posts?per_page=30&_embed=wp:featuredmedia'},
+ {name:'La Falange',url:'https://lafalange.org',api:'https://lafalange.org/wp-json/wp/v2/posts?per_page=30&_embed=wp:featuredmedia'}
 ];
-let all=[],filter='Todas';
-const strip=s=>{const d=document.createElement('div');d.innerHTML=s||'';return (d.textContent||'').replace(/\s+/g,' ').trim()};
-function date(s){const d=new Date(s);return isNaN(d)?'Fecha no disponible':d.toLocaleDateString('es-ES',{day:'2-digit',month:'long',year:'numeric'})}
+const $=id=>document.getElementById(id);
+let all=[],filter='Todas',busy=false;
+const savedKey='falange_actualidad_saved_v1',cacheKey='falange_actualidad_cache_v1';
+function readSaved(){try{return new Set(JSON.parse(localStorage.getItem(savedKey)||'[]'))}catch(e){return new Set()}}
+function writeSaved(s){try{localStorage.setItem(savedKey,JSON.stringify(Array.from(s)))}catch(e){}}
+let saved=readSaved();
+function plain(html){const d=document.createElement('div');d.innerHTML=html||'';return (d.textContent||'').replace(/\s+/g,' ').trim()}
+function safeImage(p){try{const u=p?new URL(p):null;return u&&u.protocol==='https:'?u.href:''}catch(e){return ''}}
+function fmtDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?'Fecha no disponible':new Intl.DateTimeFormat('es-ES',{day:'2-digit',month:'short',year:'numeric'}).format(d)}
+function setStatus(message,type){$('status').textContent=message;$('status').className='status'+(type?' '+type:'')}
+function cache(){try{localStorage.setItem(cacheKey,JSON.stringify({at:Date.now(),items:all}))}catch(e){}}
+function loadCache(){try{const c=JSON.parse(localStorage.getItem(cacheKey)||'null');if(c&&Array.isArray(c.items)){all=c.items;render();setStatus('Mostrando la última copia guardada. Actualiza para buscar novedades.','good')}}catch(e){}}
 function render(){
- const list=filter==='Todas'?all:all.filter(x=>x.source===filter);
- document.getElementById('heading').textContent=filter==='Todas'?'PUBLICACIONES RECIENTES':filter.toUpperCase();
- const root=document.getElementById('feed');root.innerHTML='';
- if(!list.length){root.innerHTML='<div class="empty">No hay publicaciones disponibles para este filtro.</div>';return}
+ const q=$('search').value.trim().toLocaleLowerCase('es');
+ let list=all.filter(x=>(filter==='Todas'||(filter==='Guardadas'?saved.has(x.id):x.source===filter))&&(!q||(x.title+' '+x.excerpt+' '+x.source).toLocaleLowerCase('es').includes(q)));
+ list.sort((a,b)=>$('sort').value==='old'?new Date(a.date)-new Date(b.date):new Date(b.date)-new Date(a.date));
+ $('count').textContent=list.length+' publicación'+(list.length===1?'':'es');
+ $('heading').textContent=filter==='Guardadas'?'PUBLICACIONES GUARDADAS':filter==='Todas'?'PUBLICACIONES':'FUENTE: '+filter.toUpperCase();
+ const root=$('feed');root.replaceChildren();
+ if(!list.length){const empty=document.createElement('div');empty.className='empty';empty.textContent=filter==='Guardadas'?'Todavía no has guardado publicaciones. Usa ☆ en una noticia para conservarla.':q?'No hay resultados para esa búsqueda. Prueba con otras palabras.':'No hay publicaciones disponibles. Puedes actualizar o abrir las webs originales.';root.append(empty);return}
  list.forEach(item=>{
   const card=document.createElement('article');card.className='card';
-  const meta=document.createElement('div');meta.className='meta';meta.textContent=item.source+' · '+date(item.date);
+  if(item.image){const img=document.createElement('img');img.className='thumb';img.src=item.image;img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.remove();card.append(img)}
+  const body=document.createElement('div');body.className='cardbody';
+  const meta=document.createElement('div');meta.className='meta';
+  const source=document.createElement('span');source.className='source';source.textContent=item.source;
+  const date=document.createElement('span');date.textContent=fmtDate(item.date);meta.append(source,date);
   const title=document.createElement('h2');title.textContent=item.title;
-  const excerpt=document.createElement('div');excerpt.className='excerpt';excerpt.textContent=item.excerpt;
-  const link=document.createElement('a');link.className='open';link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Leer en la fuente original';
-  card.append(meta,title,excerpt,link);root.append(card);
+  const excerpt=document.createElement('p');excerpt.className='excerpt';excerpt.textContent=item.excerpt||'Abre la publicación original para consultar el contenido completo.';
+  const actions=document.createElement('div');actions.className='actions';
+  const link=document.createElement('a');link.className='open';link.href=item.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Leer publicación ↗';
+  const save=document.createElement('button');save.className='save'+(saved.has(item.id)?' saved':'');save.textContent=saved.has(item.id)?'★ Guardada':'☆ Guardar';save.setAttribute('aria-label',saved.has(item.id)?'Quitar de guardadas':'Guardar publicación');
+  save.addEventListener('click',()=>{if(saved.has(item.id))saved.delete(item.id);else saved.add(item.id);writeSaved(saved);render()});
+  actions.append(link,save);body.append(meta,title,excerpt,actions);card.append(body);root.append(card);
  });
 }
-document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;render()}));
 async function load(){
- const status=document.getElementById('status');let failures=0;
+ if(busy)return;busy=true;$('refresh').disabled=true;$('refresh').textContent='…';setStatus('Actualizando publicaciones de las fuentes…');
+ let failures=0,loaded=0;
  const results=await Promise.all(sources.map(async s=>{
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
   try{
-   const r=await fetch(s.api,{headers:{'Accept':'application/json'}});
+   const r=await fetch(s.api,{headers:{'Accept':'application/json'},signal:controller.signal,cache:'no-store'});
    if(!r.ok)throw new Error('HTTP '+r.status);
-   const posts=await r.json();
-   if(!Array.isArray(posts))throw new Error('Respuesta no válida');
-   return posts.map(p=>({source:s.name,date:p.date,title:strip(p.title?.rendered)||'Publicación sin título',excerpt:strip(p.excerpt?.rendered).slice(0,240),link:p.link||s.url}));
-  }catch(e){failures++;return []}
+   const posts=await r.json();if(!Array.isArray(posts))throw new Error('Formato no válido');
+   loaded++;
+   return posts.map(p=>{
+    const media=p._embedded&&p._embedded['wp:featuredmedia']&&p._embedded['wp:featuredmedia'][0];
+    const image=media&&media.source_url?safeImage(media.source_url):'';
+    const link=safeImage(p.link);
+    return {id:s.name+':'+p.id,source:s.name,date:p.date||'',title:plain(p.title&&p.title.rendered)||'Publicación sin título',excerpt:plain(p.excerpt&&p.excerpt.rendered).slice(0,320),link:link||s.url,image:image};
+   });
+  }catch(e){failures++;return []}finally{clearTimeout(timer)}
  }));
- all=results.flat().sort((a,b)=>new Date(b.date)-new Date(a.date));
- status.textContent=all.length?('Se han cargado '+all.length+' publicaciones. '+(failures?'Alguna fuente no está disponible; puedes abrirla directamente desde los enlaces inferiores.':'')):'No se pudieron cargar publicaciones automáticamente. Abre las fuentes originales desde los enlaces inferiores.';
- render();
+ const fresh=results.flat();
+ if(fresh.length){all=fresh;cache();setStatus('Actualizado: '+fresh.length+' publicaciones cargadas.'+(failures?' Una fuente no ha respondido.':' Todas las fuentes han respondido.'),failures?'':'good')}
+ else if(all.length){setStatus('No se pudo actualizar. Se conserva la última copia disponible; comprueba tu conexión.','error')}
+ else{setStatus('No se pudieron cargar las noticias. Comprueba tu conexión o entra directamente en las webs de las fuentes.','error')}
+ render();busy=false;$('refresh').disabled=false;$('refresh').textContent='↻';
 }
-load();
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;render()}));
+$('search').addEventListener('input',render);$('sort').addEventListener('change',render);$('refresh').addEventListener('click',load);
+loadCache();load();
 </script>
 </body></html>
