@@ -1,27 +1,29 @@
 # FALANGE ACTUALIDAD
 
-Aplicación Android informativa que reúne enlaces a publicaciones y noticias públicas relacionadas con Falange Española de las JONS.
+Aplicación Android independiente para consultar publicaciones públicas de dos sitios web y abrir cada artículo en su fuente original.
 
-## Características
-- Portada con publicaciones recientes disponibles en las fuentes configuradas.
-- Fuentes separadas por sitio: web oficial y La Falange.
-- Filtros de actualidad y comunicados.
-- Apertura del artículo original para consultar el texto completo y su contexto.
-- Sin cuentas, comentarios, formularios, seguimiento ni recopilación de datos personales.
-- Interfaz en español y tema oscuro.
+## Funciones
+- Noticias recientes de las dos fuentes configuradas.
+- Filtro por fuente y sección de publicaciones guardadas.
+- Búsqueda por palabras en títulos, extractos y fuente.
+- Ordenación de más recientes a más antiguas.
+- Actualización manual y conservación local de la última carga disponible.
+- Imágenes destacadas cuando la fuente las facilita.
+- Apertura del artículo original en el navegador.
+- Interfaz adaptable, modo oscuro y emblema aportado para el proyecto.
+- Sin cuentas, comentarios, seguimiento ni recopilación de datos personales.
 
 ## Fuentes
 - https://falange.es/
 - https://lafalange.org/
 
-La aplicación consulta los endpoints públicos de WordPress cuando están disponibles. Si una fuente no permite el acceso automático, muestra un enlace a su web. No se inventan titulares ni se presentan publicaciones antiguas como recientes.
+La aplicación consulta sus endpoints públicos de WordPress. La disponibilidad depende de cada sitio y de la conexión del dispositivo. No se inventan titulares: si una fuente falla, se informa al usuario y se conserva la última copia cargada cuando exista.
 
-## Compilar APK
-El repositorio incluye un workflow de GitHub Actions. En GitHub, abre **Actions**, ejecuta **Build Android APK** y descarga el artefacto `FALANGE-ACTUALIDAD-debug` cuando termine.
+## Privacidad
+Los favoritos y la última carga se guardan localmente en el almacenamiento del WebView. No se envían a un servidor de la aplicación.
 
-También puedes abrir el proyecto con Android Studio y compilar la variante `debug`.
+## Compilar
+En GitHub abre **Actions**, ejecuta **Build Android APK** y descarga el artefacto `FALANGE-ACTUALIDAD-debug` cuando finalice correctamente.
 
 ## Aviso
-Proyecto independiente, no oficial y sin afiliación institucional. El nombre identifica el tema informativo, no implica autorización ni respaldo de ninguna organización. Los textos, imágenes y marcas pertenecen a sus respectivos titulares. Se muestran titulares y extractos breves con enlace a la publicación original. Las posiciones y afirmaciones políticas se atribuyen a su fuente y no representan una verificación independiente.
-
-Consulta siempre la fecha, autoría y contexto de cada publicación en su página original.
+Proyecto independiente y no oficial, sin afiliación ni respaldo institucional. Los titulares, extractos, imágenes y marcas pertenecen a sus respectivos titulares. La inclusión de una publicación no implica verificación independiente. Consulta la publicación original para comprobar su autoría, fecha y contexto.
