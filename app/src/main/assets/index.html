@@ -8,7 +8,7 @@
 <style>
 :root{color-scheme:dark;--bg:#101010;--panel:#1b1b1b;--muted:#a5a5a5;--red:#a51e24;--line:#303030}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f4f4;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:28px 20px 20px;background:linear-gradient(140deg,#181818,#0e0e0e);border-bottom:3px solid var(--red)}
+header{padding:22px 20px 20px;background:linear-gradient(140deg,#181818,#0e0e0e);border-bottom:3px solid var(--red)}.brandmark{display:block;width:118px;height:108px;object-fit:contain;margin:0 auto 12px}.brandhead{text-align:center}
 .kicker{font-size:11px;letter-spacing:2px;color:#c7c7c7;font-weight:700}.brand{font-size:27px;font-weight:850;letter-spacing:1.2px;margin:7px 0 3px}.sub{color:var(--muted);font-size:13px}
 main{max-width:760px;margin:auto;padding:18px 15px 44px}.bar{display:flex;gap:8px;overflow:auto;padding:3px 0 14px}
 button{border:1px solid var(--line);background:#1b1b1b;color:#eee;border-radius:22px;padding:9px 14px;font-weight:650;white-space:nowrap}
@@ -20,7 +20,7 @@ button.active{background:var(--red);border-color:var(--red)}.section{font-size:1
 </style>
 </head>
 <body>
-<header><div class="kicker">LECTURA DE ACTUALIDAD</div><div class="brand">FALANGE ACTUALIDAD</div><div class="sub">Noticias y publicaciones · Fuentes originales</div></header>
+<header><img class="brandmark" src="emblema.svg" alt="Emblema"><div class="brandhead"><div class="kicker">LECTURA DE ACTUALIDAD</div><div class="brand">FALANGE ACTUALIDAD</div><div class="sub">Noticias y publicaciones · Fuentes originales</div></div></header>
 <main>
 <div class="bar" id="filters">
 <button class="active" data-filter="Todas">Todas</button><button data-filter="FE de las JONS">FE de las JONS</button><button data-filter="La Falange">La Falange</button>
